@@ -16,14 +16,15 @@ const ROLE_TITLES: Record<string, string> = {
 const ROLE_ORDER = ['CEC', 'Creative', 'IR', 'Ops', 'Marketing'];
 
 const CREATIVE_ROLE_ORDER = [
-  'Director of Creative',
+  'Creative Director',
+  'Visual Brand Design Lead',
   'Visual + Brand Designer',
   'Lead Software Developer',
   'Software Developer'
 ];
 
 const MARKETING_ROLE_ORDER = [
-  'Director of Marketing',
+  'Marketing Director',
   'Content Writer',
   'Media Coordinator',
   'Social Media Coordinator'
@@ -123,25 +124,34 @@ export default function MeetTheBoardAccordion({
             <Accordion.Content className="AccordionContent">
               <div className="member-container">
                 {roleGroup.members.map(member => (
-                  <div className="member" key={member.name}>
-                    <a
-                      href={member.personalLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Image
-                        data-loaded="false"
-                        onLoad={e => {
-                          e.currentTarget.setAttribute('data-loaded', 'true');
-                        }}
-                        src={member.image}
-                        width={300}
-                        height={450}
-                        alt={member.name}
-                        className="member_img"
-                        quality={100}
-                      />
-                    </a>
+                  <div className="member" key={member._id}>
+                    {(() => {
+                      const photo = (
+                        <Image
+                          data-loaded="false"
+                          onLoad={e => {
+                            e.currentTarget.setAttribute('data-loaded', 'true');
+                          }}
+                          src={member.image}
+                          width={300}
+                          height={450}
+                          alt={member.name}
+                          className="member_img"
+                          quality={100}
+                        />
+                      );
+                      return member.personalLink ? (
+                        <a
+                          href={member.personalLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {photo}
+                        </a>
+                      ) : (
+                        photo
+                      );
+                    })()}
                     <h3>{member.name}</h3>
                     <p className="role">{member.roleTitle}</p>
                     <p className="gradYear">{member.gradYear}</p>

@@ -25,7 +25,8 @@ export default defineConfig([
       '**/out/**',
       '**/dist/**',
       '**/build/**',
-      '**/node_modules/**'
+      '**/node_modules/**',
+      '.github/modernize/**'
     ]
   },
   {

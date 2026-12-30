@@ -4,8 +4,11 @@ import Button from '@/components/Button/Button';
 import Image from 'next/image';
 import ImageCarousel from '@/components/ImageCarousel/ImageCarousel';
 import { ABOUT_IMAGES_LIST } from './constants';
-import client from '@/lib/mongodb';
-import { serializeDocs } from '@/lib/serializeDocs';
+import { supabase } from '@/lib/supabase';
+// import client from '@/lib/mongodb';
+// import { serializeDocs } from '@/lib/serializeDocs';
+
+export const revalidate = 60;
 
 export type BoardMember = {
   _id: string;
@@ -18,12 +21,17 @@ export type BoardMember = {
 };
 
 export default async function About() {
-  const db = client.db('DCo-Board');
-  const boardMembersCollection = db.collection<BoardMember>('members');
-  const boardMembersPromise = boardMembersCollection.find().toArray();
-  const boardMembers = await boardMembersPromise;
-  const serializedBoardMembers = serializeDocs<BoardMember>(boardMembers);
+  const { data, error } = await supabase
+    .from('members')
+    .select('_id:id, name, role, roleTitle, gradYear, image, personalLink')
+    .order('createdAt', { ascending: true });
 
+  if (error) throw new Error(error.message);
+
+  const boardMembers: BoardMember[] = (data ?? []).map(m => ({
+    ...m,
+    personalLink: m.personalLink ?? ''
+  }));
   return (
     <main className="about_page">
       <h1>
@@ -96,7 +104,7 @@ export default async function About() {
           </p>
         </li>
       </ul>
-      <MeetTheBoardAccordion boardMembers={serializedBoardMembers} />
+      <MeetTheBoardAccordion boardMembers={boardMembers} />{' '}
       <section className="spotify">
         <h2>What our board is listening to</h2>
         <div className="spotify_container">
