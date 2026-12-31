@@ -13,6 +13,11 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
         pathname: '/design-co-ucsd/**'
+      },
+      {
+        protocol: 'https',
+        hostname: 'filhmbjorgxbdhupqols.supabase.co',
+        pathname: '/storage/v1/object/public/team-photos/**'
       }
     ],
     qualities: [50, 90, 100]

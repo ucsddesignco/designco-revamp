@@ -88,24 +88,21 @@
           margin-bottom: 0;
         }
 
-        a {
-          .member_img {
-            object-fit: contain;
-            height: 100%;
-            width: 100%;
+        .member_img {
+          object-fit: contain;
+          height: 100%;
+          width: 100%;
 
-            @media (min-width: $mobile-breakpoint) {
-              width: auto;
-            }
+          @media (min-width: $mobile-breakpoint) {
+            width: auto;
+          }
 
-            &[data-loaded='false'] {
-              background-color: rgb(65, 65, 65);
-              animation: loadingPulse 1.5s infinite;
-              position: relative;
-            }
+          &[data-loaded='false'] {
+            background-color: rgb(65, 65, 65);
+            animation: loadingPulse 1.5s infinite;
+            position: relative;
           }
         }
-
         h3 {
           font-size: clamp(1.3em, calc(16px + 0.35vw), 30px);
           padding-block: 1rem;
